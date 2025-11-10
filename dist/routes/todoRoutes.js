@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const TodoController_1 = require("../controllers/TodoController");
+const router = (0, express_1.Router)();
+router.get("/todos", TodoController_1.TodoController.getAllTodos);
+router.get("/todos/:id", TodoController_1.TodoController.getTodo);
+router.post("/todos", TodoController_1.TodoController.createTodo);
+router.put("/todos/:id", TodoController_1.TodoController.updateTodo);
+router.delete("/todos/:id", TodoController_1.TodoController.deleteTodo);
+exports.default = router;
